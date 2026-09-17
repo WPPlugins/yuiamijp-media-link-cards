@@ -1,0 +1,203 @@
+/* =============================================================================
+   yuiamijp Media Link Cards | Front-end styles
+   -----------------------------------------------------------------------------
+   haku2 の design-system tokens.css のセマンティックトークンに準拠。
+   --_ プレフィックスはコンポーネント内部エイリアス。
+   :where() で fallback 付きで解決し、以降は --_ を参照するだけ。
+   dark モードは theme 側 (:root[data-theme='dark']) で切り替わるため
+   本ファイルでは個別に上書きしない。
+   -------------------------------------------------------------------------- */
+
+:where(.wp-block-yuiamijp-media-link-cards),
+:where(.yuiamijp-editor-wrapper) {
+	--_color-text: var(--color-text, oklch(21% 0.006 285.885));
+	--_color-text-muted: var(--color-text-muted, oklch(46% 0.01 232));
+	--_color-bg: var(--color-bg, oklch(100% 0 0deg));
+	--_color-bg-subtle: var(--color-bg-subtle, oklch(98.5% 0.003 232));
+	--_color-border: var(--color-border, oklch(92% 0.006 232));
+	--_border-thin: var(--border-thin, 1px);
+	--_radius-md: var(--radius-md, 0.5rem);
+	--_radius-lg: var(--radius-lg, 0.75rem);
+	--_radius-full: var(--radius-full, 9999px);
+	--_space-4: var(--space-4, 0.25rem);
+	--_space-8: var(--space-8, 0.5rem);
+	--_space-12: var(--space-12, 0.75rem);
+	--_space-16: var(--space-16, 1rem);
+	--_space-20: var(--space-20, 1.25rem);
+	--_space-24: var(--space-24, 1.5rem);
+	--_text-xs: var(--text-xs, 0.75rem);
+	--_text-sm: var(--text-sm, 0.875rem);
+	--_text-base: var(--text-base, 1rem);
+	--_leading-snug: var(--leading-snug, 1.5);
+	--_weight-medium: var(--weight-medium, 500);
+	--_weight-semibold: var(--weight-semibold, 600);
+	--_weight-bold: var(--weight-bold, 700);
+	--_duration-base: var(--duration-base, 250ms);
+	--_ease-out: var(--ease-out, cubic-bezier(0.22, 1, 0.36, 1));
+
+	/* component-scoped (haku2 トークンにないカード固有の値) */
+	--border-radius: var(--_radius-lg);
+	--padding: var(--_space-16) var(--_space-20);
+	--gap: var(--_space-16);
+	--image-width: 5rem;
+	--image-height: 5rem;
+
+	container-type: inline-size;
+}
+
+.yuiamijp {
+	overflow: hidden;
+	display: flex;
+	gap: var(--_space-24);
+	align-items: flex-start;
+
+	padding: var(--padding);
+
+	line-height: var(--_leading-snug);
+	text-decoration: none;
+
+	background-color: var(--_color-bg);
+	border: var(--_border-thin) solid var(--_color-border);
+	border-radius: var(--border-radius);
+
+	transition: background-color var(--_duration-base) var(--_ease-out);
+
+	&:has(a:hover) {
+		background-color: var(--_color-bg-subtle);
+	}
+}
+
+.yuiamijp-figure {
+	line-height: 1;
+}
+
+.yuiamijp-img {
+	width: 5rem;
+	border-radius: var(--_radius-md);
+
+	.yuiamijp-app & {
+		border-radius: 25%;
+	}
+
+	.yuiamijp-music-video & {
+		aspect-ratio: 16 / 9;
+		width: 5.33rem;
+		object-fit: cover;
+		object-position: center center;
+	}
+
+	.yuiamijp-ebook & {
+		width: 3.5rem;
+	}
+}
+
+.yuiamijp-content {
+	display: flex;
+	flex-basis: 100%;
+	flex-direction: column;
+}
+
+.yuiamijp-title {
+	display: block;
+
+	font-size: var(--_text-sm);
+	font-weight: var(--_weight-semibold);
+	color: var(--_color-text) !important;
+	text-decoration: none !important;
+}
+
+.yuiamijp-artist {
+	margin-top: var(--_space-4);
+	font-size: var(--_text-xs);
+	color: var(--_color-text-muted);
+}
+
+.yuiamijp-btns {
+	display: flex;
+	gap: var(--_space-8);
+	align-items: center;
+	margin-top: var(--_space-12);
+}
+
+.yuiamijp-btn {
+	display: flex;
+	flex-shrink: 0;
+	gap: var(--_space-4);
+	align-items: center;
+
+	padding: var(--_space-4) var(--_space-12);
+
+	font-size: var(--_text-xs);
+	font-weight: var(--_weight-medium);
+	line-height: var(--_leading-snug);
+	text-decoration: none !important;
+
+	background-color: var(--_color-bg-subtle);
+	border-radius: var(--_radius-full);
+
+	transition: background-color var(--_duration-base) var(--_ease-out);
+
+	&:hover {
+		background-color: var(--_color-bg);
+	}
+}
+
+.yuiamijp-audition svg {
+	color: #3f3f46 !important;
+}
+
+:is(.yuiamijp-app, .yuiamijp-mac-app) .yuiamijp-btn svg {
+	color: #3b82f6; /* blue-500 */
+}
+
+.yuiamijp-movie .yuiamijp-btn svg {
+	color: #18181b; /* zinc-900 */
+}
+
+:is(.yuiamijp-ebook, .yuiamijp-audiobook) .yuiamijp-btn svg {
+	color: #f59e0b; /* amber-500 */
+}
+
+.yuiamijp-podcast .yuiamijp-btn svg {
+	color: #8b5cf6; /* violet-500 */
+}
+
+:is(.yuiamijp-music-track, .yuiamijp-music-album, .yuiamijp-music-video)
+.yuiamijp-btn
+svg {
+	color: #f43f5e; /* rose-500 */
+}
+
+@container (width >= 32rem) {
+
+	.yuiamijp {
+		--padding: var(--_space-20);
+
+		flex-direction: row;
+		align-items: center;
+	}
+
+	.yuiamijp-content {
+		display: flex;
+		flex-basis: 100%;
+		flex-direction: row;
+		align-items: center;
+		justify-content: space-between;
+	}
+
+	.yuiamijp-info {
+
+		.yuiamijp-title {
+			font-size: var(--_text-base);
+		}
+	}
+
+	.yuiamijp-btns {
+		margin-top: 0;
+		margin-right: var(--_space-16);
+	}
+
+	.yuiamijp-btn {
+		font-size: var(--_text-sm);
+	}
+}
