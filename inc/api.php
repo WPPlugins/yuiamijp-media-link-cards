@@ -10,7 +10,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 /**
- * Register REST API route for yuiamijp Media Link Cards search
+ * Register REST API route for yuiami.jp Media Link Cards search
  */
 function yuiamijp_register_rest_routes() {
 	register_rest_route(
@@ -20,6 +20,29 @@ function yuiamijp_register_rest_routes() {
 			'methods'             => 'GET',
 			'callback'            => 'yuiamijp_rest_api_search_callback',
 			'permission_callback' => 'yuiamijp_rest_api_search_permission_check',
+		)
+	);
+
+	// 配信終了アイテムの一括スキャン。設定を触れる管理者だけに許可する。
+	register_rest_route(
+		'yuiamijp-media-link-cards/v1',
+		'/scan',
+		array(
+			'methods'             => 'POST',
+			'callback'            => 'yuiamijp_rest_scan_callback',
+			'permission_callback' => 'yuiamijp_rest_scan_permission_check',
+			'args'                => array(
+				'phase'  => array(
+					'type'    => 'string',
+					'enum'    => array( 'collect', 'check' ),
+					'default' => 'collect',
+				),
+				'offset' => array(
+					'type'    => 'integer',
+					'minimum' => 0,
+					'default' => 0,
+				),
+			),
 		)
 	);
 }
@@ -34,7 +57,7 @@ function yuiamijp_rest_api_search_permission_check() {
 }
 
 /**
- * Callback function for yuiamijp Media Link Cards search API
+ * Callback function for yuiami.jp Media Link Cards search API
  *
  * @param WP_REST_Request $request リクエスト。
  * @return WP_REST_Response
