@@ -5,8 +5,9 @@
  * Description:       Easily create promotional links for iPhone / iPad / Mac apps, music tracks, Apple Books, and more.
  * Requires at least: 6.3
  * Requires PHP:      7.4
- * Version:           1.1.2
+ * Version:           1.2.0
  * Author:            Takashi Fujisaki
+ * Author URI:        https://yuiami.jp
  * License:           GPL-2.0-or-later
  * License URI:       https://www.gnu.org/licenses/gpl-2.0.html
  * Text Domain:       yuiamijp-media-link-cards
